@@ -11,9 +11,12 @@
 - Lock verification: ambient `UV_DEFAULT_INDEX` / `UV_INDEX_URL` must not steal `uv lock --check`. Feed registries from `uv.lock` as `--index`; do not only `env.pop` (breaks mirror-only / air-gapped indexes). Windows fakes need `.bat` shims for `CreateProcess` (`#123116`).
 - Desktop package.json: declare imports used by onboarding cards (e.g. `lucide-react`); avoid lockfile churn from regenerating on the wrong npm major (`#123053`).
 - Kanban workspace cleanup: scanners must reuse the canonical board identity rule (`_dir_holds_board`: valid slug + `board.json`, as `list_boards` does) so reserved `boards/_archived/` and db-only stubs are skipped, while a real board with an unreadable db still fails closed (defers) (`#160077` for `#160064`).
+- Shell hook diagnostics: `hooks doctor` / `hooks test` must fail a smoke run on nonzero exit or signal death, using the runtime's exit-2-on-blocking-event rule (teknium1's `#162587` for `#162259`).
+- Posture (2026-12): teknium1 fixes fresh, well-reproduced CLI bugs himself within hours; a claim comment without a PR does not reserve an issue. Check for an argus-nous "aims to fix this" comment before starting.
 
 ## See also
 
 - `learnings/2026-09-28-hermes-wire-bridge-codex-openclaw-prove.md`
 - `learnings/2026-09-30-bridge-dev-updater-mcp-locale-atlas.md`
 - `learnings/2026-11-26-hermes-kanban-cleanup-board-identity-rule.md`
+- `learnings/2026-12-02-hermes-claim-loses-to-maintainer-hooks-doctor.md`
