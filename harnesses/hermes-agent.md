@@ -16,6 +16,8 @@
 - Kanban cleanup (`#160077`, ours, 2026-12-05 push `13318ea4`): a zero-byte `kanban.db` with no WAL, or a readable db with no `tasks` table, is a stub and cannot own a workspace; only a non-empty unreadable db fails closed. Reporter kvnloo brought a field repro plus add-on commit.
 - Kanban cleanup overlap (2026-12-13): two older open PRs patch the same `_sibling_board_db_files` scan, `#149164` (willy92wins, for `#133739`: skip default board name + `sqlite_master` check for `tasks`) and `#159615` (jacky510: treat `no such table: tasks` as uninitialized). Ours is the only one using the `board.json` identity rule. Outside reviewer xiaopingli (no repo role, AI-assisted) swapped in main's `kanban_db_workspace.py` while keeping our tests (3 fail on real assertions), checked the merge with main via `git merge-tree` (4/4 pass) plus 15 related test files (286 pass), and said looks good. Still no maintainer review. When several PRs fight over one code path in Hermes, fail-without-fix proof plus an overlap map is what sets ours apart.
 
+- Salvage posture (2026-12): teknium1 often re-opens an outside fix as his own "salvage" PR, keeping our commit and authorship and adding a contributor email mapping commit plus a live CLI A/B (`#160876` salvaging our `#160689` for `#160675`, 12h after we opened). Track the salvage PR for merge instead of ours, and lead PR bodies with a user-visible outcome and a real before/after run.
+
 ## See also
 
 - `learnings/2026-09-28-hermes-wire-bridge-codex-openclaw-prove.md`
